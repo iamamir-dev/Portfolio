@@ -1,40 +1,41 @@
-export const runtime = 'nodejs'
-import { NextRequest, NextResponse } from 'next/server'
-import nodemailer from 'nodemailer'
+import { NextResponse } from "next/server"
+import nodemailer from "nodemailer"
 
-export async function POST(req: NextRequest) {
-    try {
-        const { name, email, message } = await req.json()
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
-        // Backend validation
-        if (!name || !email || !message) {
-            return NextResponse.json({ success: false, error: 'All fields are required.' }, { status: 400 })
-        }
+const text = (value: unknown, max: number) => (typeof value === "string" ? value.trim().slice(0, max) : "")
 
-        // Configure nodemailer transporter
-        const transporter = nodemailer.createTransport({
-            service: 'gmail',
-            auth: {
-                user: 'amirmehboob921@gmail.com',
-                pass: 'nflu jyyk fauc baey',
-            },
-        })
+export async function POST(request: Request) {
+  const { GMAIL_USER, GMAIL_APP_PASSWORD, CONTACT_TO } = process.env
+  if (!GMAIL_USER || !GMAIL_APP_PASSWORD) {
+    return NextResponse.json({ error: "Mail is not configured." }, { status: 503 })
+  }
 
-        // Email options
-        const mailOptions = {
-            from: 'amirmehboob921@gmail.com',
-            to: process.env.EMAIL_TO || 'amirmehboob921@gmail.com',
-            subject: `Portfolio Contact Form: ${name}`,
-            text: `Name: ${name}\nEmail: ${email}\nMessage: ${message}`,
-            replyTo: email,
-        }
+  const body = await request.json().catch(() => null)
+  const name = text(body?.name, 100).replace(/[\r\n]+/g, " ")
+  const email = text(body?.email, 200)
+  const message = text(body?.message, 4000)
 
-        // Send email
-        await transporter.sendMail(mailOptions)
+  if (text(body?.website, 1)) return NextResponse.json({ success: true })
+  if (!name || !message || !EMAIL.test(email)) {
+    return NextResponse.json({ error: "Name, a valid email and a message are required." }, { status: 400 })
+  }
 
-        return NextResponse.json({ success: true })
-    } catch (error) {
-        console.error('Error sending email:', error)
-        return NextResponse.json({ success: false, error: 'Failed to send email' }, { status: 500 })
-    }
-} 
+  try {
+    const transporter = nodemailer.createTransport({
+      service: "gmail",
+      auth: { user: GMAIL_USER, pass: GMAIL_APP_PASSWORD },
+    })
+    await transporter.sendMail({
+      from: GMAIL_USER,
+      to: CONTACT_TO || GMAIL_USER,
+      replyTo: email,
+      subject: `Portfolio contact: ${name}`,
+      text: `Name: ${name}\nEmail: ${email}\n\n${message}`,
+    })
+    return NextResponse.json({ success: true })
+  } catch (error) {
+    console.error("Contact form mail failed", error)
+    return NextResponse.json({ error: "The message could not be sent." }, { status: 500 })
+  }
+}
