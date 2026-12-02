@@ -5,12 +5,12 @@ export const experience = [
     location: "Lahore, Pakistan",
     start: "Dec 2024",
     end: "Present",
-    summary: "Frontend development on Lifecycle PLM, a product lifecycle platform for fashion brands.",
+    summary: "Full-stack development on Lifecycle PLM, a product lifecycle platform for fashion brands.",
     points: [
-      "Built responsive interfaces for *bills of materials, product variants, measurements and tech packs*.",
-      "Integrated *GraphQL APIs* for nested product data, removing redundant network calls.",
+      "Built interfaces and APIs for *bills of materials, product variants, measurements and tech packs*.",
+      "Built *GraphQL APIs* on Node.js and MongoDB for nested product data, removing redundant network calls.",
       "Made data-heavy modules faster through *rendering optimisation* and leaner state management.",
     ],
-    stack: ["React", "TypeScript", "GraphQL", "Tailwind CSS"],
+    stack: ["React", "TypeScript", "GraphQL", "Node.js", "NestJS", "MongoDB"],
   },
 ]

@@ -10,6 +10,7 @@ export type CaseStudy = {
   image: { src: string; alt: string; width: number; height: number }
   links: { label: string; href: string }[]
   demo?: boolean
+  flow?: string[]
 }
 
 export const caseStudies: CaseStudy[] = [
@@ -19,11 +20,12 @@ export const caseStudies: CaseStudy[] = [
     kind: "Professional work at Orbiqon",
     period: "Production SaaS",
     summary: "A product lifecycle platform for fashion brands. The main project of my career so far.",
-    role: "Frontend engineer. I build the product-data modules: bill of materials, variants, measurements and tech packs.",
-    stack: ["React", "TypeScript", "GraphQL", "Tailwind CSS"],
+    role: "MERN stack developer. I build product-data features end to end: the React interfaces and the APIs behind them.",
+    stack: ["React", "TypeScript", "Apollo Client", "GraphQL", "Node.js", "NestJS", "MongoDB"],
+    flow: ["React + Apollo", "GraphQL API", "MongoDB"],
     results: [
-      "Responsive BOM, variants, measurements and tech pack interfaces, running in production.",
-      "Nested product data served through GraphQL, with redundant network calls removed.",
+      "Interfaces and APIs for bills of materials, product variants, measurements and tech packs, running in production.",
+      "GraphQL APIs on Node.js and MongoDB that serve nested product data without redundant network calls.",
       "Faster data-heavy screens through rendering optimisation and leaner state management.",
     ],
     image: {
@@ -45,6 +47,7 @@ export const caseStudies: CaseStudy[] = [
     period: "Full-stack MERN",
     summary: "An inventory and sales manager for a grocery store, built end to end.",
     role: "Solo, full stack: React frontend, Express API, MongoDB models and JWT authentication.",
+    flow: ["React + Context API", "REST API", "MongoDB"],
     stack: ["React", "TypeScript", "Tailwind CSS", "Context API", "Node.js", "Express", "MongoDB", "JWT"],
     results: [
       "Dashboard with stock totals, daily sales and low-stock alerts.",

@@ -136,6 +136,12 @@
   mix-blend-mode: normal;
 }
 
+@keyframes flow {
+  to {
+    left: 100%;
+  }
+}
+
 @keyframes ticker {
   to {
     transform: translateX(-50%);

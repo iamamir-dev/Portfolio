@@ -40,7 +40,7 @@ export const nav = [
 export const about = {
   lead: "I build web applications that hold up under real product complexity, and I use AI tools to ship them sooner.",
   paragraphs: [
-    "At Orbiqon I work on *Lifecycle PLM*, a product lifecycle platform for fashion brands. I build the frontend of its data-heavy modules: *bills of materials, product variants, measurements and tech packs*.",
+    "At Orbiqon I work on *Lifecycle PLM*, a product lifecycle platform for fashion brands. I build its data-heavy modules end to end, from the React interface to the API: *bills of materials, product variants, measurements and tech packs*.",
     "Outside work I build full-stack projects with *Node.js, Express and MongoDB*. AI coding tools are part of every stage, and *I read every line before it merges*.",
   ],
   education: {

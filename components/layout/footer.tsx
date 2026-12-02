@@ -75,7 +75,7 @@ export function Footer() {
           <p>Built with Next.js, Tailwind CSS and Framer Motion</p>
           <a
             href="#top"
-            className="group inline-flex h-10 items-center gap-2 rounded-full border border-line px-4 text-fg transition-colors duration-300 hover:border-fg"
+            className="group hidden h-10 items-center gap-2 rounded-full border border-line px-4 text-fg transition-colors duration-300 hover:border-fg lg:inline-flex"
           >
             Back to top
             <ArrowUp aria-hidden className="h-3.5 w-3.5 transition-transform duration-300 ease-out group-hover:-translate-y-0.5" />

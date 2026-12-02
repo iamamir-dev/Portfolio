@@ -8,7 +8,7 @@ export function PreviewLink({ href, label, children }: { href: string; label: st
   const { x, y, onPointerMove } = usePointerFollow()
 
   return (
-    <a href={href} target="_blank" rel="noopener noreferrer" onPointerMove={onPointerMove} className="group/preview relative block overflow-hidden">
+    <a href={href} target="_blank" rel="noopener noreferrer" onPointerEnter={onPointerMove} onPointerMove={onPointerMove} className="group/preview relative block overflow-hidden">
       <span className="block transition-transform duration-700 ease-out group-hover/preview:scale-[1.03]">{children}</span>
       <m.span
         aria-hidden

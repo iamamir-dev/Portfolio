@@ -2,6 +2,7 @@ import Image from "next/image"
 import { ExternalLink } from "@/components/ui/external-link"
 import { TagList } from "@/components/ui/tag"
 import { BrowserFrame } from "@/components/work/browser-frame"
+import { DataFlow } from "@/components/work/data-flow"
 import { PreviewLink } from "@/components/work/preview-link"
 import { TechPackDemo } from "@/components/work/tech-pack-demo"
 import type { CaseStudy } from "@/lib/content/projects"
@@ -26,6 +27,11 @@ export function ProjectDetail({ study }: { study: CaseStudy }) {
 
       <div className="translate-y-6 opacity-0 transition-[transform,opacity] duration-700 ease-out group-data-[open=true]/panel:translate-y-0 group-data-[open=true]/panel:opacity-100 group-data-[open=true]/panel:delay-300 lg:col-span-5 lg:row-span-2">
         <p className="text-xl leading-snug">{study.summary}</p>
+        {study.flow && (
+          <div className="mt-6">
+            <DataFlow steps={study.flow} />
+          </div>
+        )}
         <h4 className="label mt-9">My role</h4>
         <p className="mt-3 leading-relaxed text-muted">{study.role}</p>
         <h4 className="label mt-8">Result</h4>
