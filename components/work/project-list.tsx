@@ -26,7 +26,7 @@ export function ProjectList({ studies, details }: ProjectListProps) {
                 aria-expanded={expanded}
                 aria-controls={`${study.slug}-panel`}
                 onClick={() => setOpen(expanded ? null : i)}
-                className="group relative grid w-full grid-cols-[2rem_1fr_auto] items-center gap-x-3 overflow-hidden py-7 text-left sm:grid-cols-[4rem_1fr_auto] sm:py-9"
+                className="group relative grid w-full grid-cols-[2rem_1fr_auto] items-center gap-x-3 overflow-hidden py-6 text-left sm:grid-cols-[4rem_1fr_auto] sm:py-9"
               >
                 {!expanded && (
                   <span aria-hidden className="ticker pointer-events-none absolute inset-y-0 left-0 flex w-max items-center opacity-0 transition-opacity duration-500 group-hover:opacity-100">

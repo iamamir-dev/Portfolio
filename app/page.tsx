@@ -1,3 +1,4 @@
+import { BackToTop } from "@/components/layout/back-to-top"
 import { Footer } from "@/components/layout/footer"
 import { Header } from "@/components/layout/header"
 import { Marquee } from "@/components/motion/marquee"
@@ -49,6 +50,7 @@ export default function Page() {
         <Contact />
       </main>
       <Footer />
+      <BackToTop />
     </>
   )
 }

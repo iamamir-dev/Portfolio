@@ -8,8 +8,8 @@ import type { CaseStudy } from "@/lib/content/projects"
 
 export function ProjectDetail({ study }: { study: CaseStudy }) {
   return (
-    <div className="grid gap-x-10 gap-y-10 pb-14 pt-2 lg:grid-cols-12">
-      <div className="space-y-6 translate-y-6 opacity-0 transition-[transform,opacity] duration-700 ease-out group-data-[open=true]/panel:translate-y-0 group-data-[open=true]/panel:opacity-100 group-data-[open=true]/panel:delay-150 lg:col-span-7">
+    <div className="grid gap-x-10 gap-y-8 pb-12 pt-2 lg:grid-cols-12">
+      <div className="translate-y-6 opacity-0 transition-[transform,opacity] duration-700 ease-out group-data-[open=true]/panel:translate-y-0 group-data-[open=true]/panel:opacity-100 group-data-[open=true]/panel:delay-150 lg:col-span-7">
         <BrowserFrame url={study.links[0].href.replace(/^https?:\/\/|\/$/g, "")}>
           <PreviewLink href={study.links[0].href} label={`Open ${study.title}`}>
             <Image
@@ -22,10 +22,9 @@ export function ProjectDetail({ study }: { study: CaseStudy }) {
             />
           </PreviewLink>
         </BrowserFrame>
-        {study.demo && <TechPackDemo />}
       </div>
 
-      <div className="translate-y-6 opacity-0 transition-[transform,opacity] duration-700 ease-out group-data-[open=true]/panel:translate-y-0 group-data-[open=true]/panel:opacity-100 group-data-[open=true]/panel:delay-300 lg:col-span-5">
+      <div className="translate-y-6 opacity-0 transition-[transform,opacity] duration-700 ease-out group-data-[open=true]/panel:translate-y-0 group-data-[open=true]/panel:opacity-100 group-data-[open=true]/panel:delay-300 lg:col-span-5 lg:row-span-2">
         <p className="text-xl leading-snug">{study.summary}</p>
         <h4 className="label mt-9">My role</h4>
         <p className="mt-3 leading-relaxed text-muted">{study.role}</p>
@@ -48,6 +47,11 @@ export function ProjectDetail({ study }: { study: CaseStudy }) {
           ))}
         </div>
       </div>
+      {study.demo && (
+        <div className="lg:col-span-7">
+          <TechPackDemo />
+        </div>
+      )}
     </div>
   )
 }

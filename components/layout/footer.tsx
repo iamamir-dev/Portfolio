@@ -12,10 +12,10 @@ const connect = [
 
 export function Footer() {
   return (
-    <footer className="overflow-hidden border-t border-line pt-16 sm:pt-24">
+    <footer className="overflow-hidden border-t border-line pt-14 sm:pt-24">
       <div className="shell">
-        <div className="grid gap-x-10 gap-y-12 md:grid-cols-12">
-          <div className="md:col-span-6">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-12 md:grid-cols-12 md:gap-x-10">
+          <div className="col-span-2 md:col-span-6">
             <Logo className="h-9" />
             <p className="mt-6 max-w-sm text-lg leading-relaxed text-muted">
               Full-stack developer in Lahore, building with React, TypeScript and Node.js.
@@ -42,8 +42,8 @@ export function Footer() {
             <h2 className="label">Connect</h2>
             <ul className="mt-5 space-y-3">
               <li>
-                <a href={`mailto:${profile.email}`} className="link-line break-all font-medium">
-                  {profile.email}
+                <a href={`mailto:${profile.email}`} className="link-line font-medium">
+                  Email
                 </a>
               </li>
               {connect.map((link) => (
@@ -62,7 +62,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-16 [container-type:inline-size] sm:mt-24">
+        <div className="mt-12 [container-type:inline-size] sm:mt-24">
           <p aria-hidden className="display select-none whitespace-nowrap text-[15cqw] leading-[0.82]">
             <LineReveal lines={[profile.name]} />
           </p>

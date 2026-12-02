@@ -4,13 +4,13 @@ import { m, useMotionValue, useSpring } from "framer-motion"
 
 const spring = { stiffness: 220, damping: 18, mass: 0.4 }
 
-export function Magnetic({ children, strength = 0.28 }: { children: React.ReactNode; strength?: number }) {
+export function Magnetic({ children, strength = 0.28, className = "inline-block" }: { children: React.ReactNode; strength?: number; className?: string }) {
   const x = useSpring(useMotionValue(0), spring)
   const y = useSpring(useMotionValue(0), spring)
 
   return (
     <m.span
-      className="inline-block"
+      className={className}
       style={{ x, y }}
       onPointerMove={(e) => {
         if (e.pointerType !== "mouse") return
