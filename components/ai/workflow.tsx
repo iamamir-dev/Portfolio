@@ -9,6 +9,14 @@ import { cn } from "@/lib/utils"
 
 const INTERVAL = 5600
 const ease = [0.16, 1, 0.3, 1] as const
+const positions = [
+  { style: { "--x": "50.0%", "--y": "18.0%" } as React.CSSProperties, label: "lg:bottom-full lg:left-1/2 lg:mb-2 lg:-translate-x-1/2" },
+  { style: { "--x": "77.71%", "--y": "34.0%" } as React.CSSProperties, label: "lg:left-full lg:top-1/2 lg:ml-3 lg:-translate-y-1/2" },
+  { style: { "--x": "77.71%", "--y": "66.0%" } as React.CSSProperties, label: "lg:left-full lg:top-1/2 lg:ml-3 lg:-translate-y-1/2" },
+  { style: { "--x": "50.0%", "--y": "82.0%" } as React.CSSProperties, label: "lg:left-1/2 lg:top-full lg:mt-2 lg:-translate-x-1/2" },
+  { style: { "--x": "22.29%", "--y": "66.0%" } as React.CSSProperties, label: "lg:right-full lg:top-1/2 lg:mr-3 lg:-translate-y-1/2" },
+  { style: { "--x": "22.29%", "--y": "34.0%" } as React.CSSProperties, label: "lg:right-full lg:top-1/2 lg:mr-3 lg:-translate-y-1/2" },
+]
 
 export function Workflow() {
   const root = useRef<HTMLDivElement>(null)
@@ -44,36 +52,84 @@ export function Workflow() {
       onPointerEnter={() => setHover(true)}
       onPointerLeave={() => setHover(false)}
     >
-      <div role="tablist" aria-label="AI workflow stages" onKeyDown={onKeyDown} className="grid grid-cols-2 sm:grid-cols-3 lg:col-span-5 lg:grid-cols-1">
-        {aiWorkflow.map((item, i) => (
-          <button
-            key={item.stage}
-            ref={(el) => {
-              tabs.current[i] = el
-            }}
-            type="button"
-            role="tab"
-            id={`workflow-tab-${i}`}
-            aria-selected={i === active}
-            aria-controls="workflow-panel"
-            tabIndex={i === active ? 0 : -1}
-            onClick={() => select(i)}
-            className={cn(
-              "relative flex items-baseline gap-3 border-b border-line py-4 pl-4 pr-2 text-left transition-colors duration-300 lg:py-5",
-              i === active ? "text-fg" : "text-muted hover:text-fg",
-            )}
-          >
-            {i === active && (
+      <div className="lg:col-span-5 lg:py-10">
+        <div
+          role="tablist"
+          aria-label="AI workflow stages"
+          onKeyDown={onKeyDown}
+          className="relative grid grid-cols-2 sm:grid-cols-3 lg:mx-auto lg:block lg:aspect-square lg:w-[19rem]"
+        >
+          <svg aria-hidden viewBox="0 0 100 100" className="absolute inset-0 hidden -rotate-90 lg:block">
+            <circle cx="50" cy="50" r="32" className="stroke-line" strokeWidth="0.4" fill="none" />
+            <m.circle
+              key={active}
+              cx="50"
+              cy="50"
+              r="32"
+              className="stroke-accent"
+              strokeWidth="0.9"
+              fill="none"
+              initial={{ pathLength: active / aiWorkflow.length }}
+              animate={{ pathLength: (active + 1) / aiWorkflow.length }}
+              transition={playing ? { duration: INTERVAL / 1000, ease: "linear" } : { duration: 0.6, ease }}
+            />
+          </svg>
+          <p aria-hidden className="pointer-events-none absolute inset-0 hidden place-items-center lg:grid">
+            <AnimatePresence mode="wait" initial={false}>
               <m.span
-                layoutId="workflow-active"
-                className="absolute inset-y-0 left-0 w-0.5 bg-accent"
-                transition={{ type: "spring", stiffness: 300, damping: 30 }}
-              />
-            )}
-            <span className="font-mono text-[0.7rem] text-accent-ink">{String(i + 1).padStart(2, "0")}</span>
-            <span className="display text-lg sm:text-2xl lg:text-3xl">{item.stage}</span>
-          </button>
-        ))}
+                key={active}
+                className="display text-7xl"
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -12 }}
+                transition={{ duration: 0.35, ease }}
+              >
+                {String(active + 1).padStart(2, "0")}
+              </m.span>
+            </AnimatePresence>
+          </p>
+          {aiWorkflow.map((item, i) => (
+            <button
+              key={item.stage}
+              ref={(el) => {
+                tabs.current[i] = el
+              }}
+              type="button"
+              role="tab"
+              id={`workflow-tab-${i}`}
+              aria-selected={i === active}
+              aria-controls="workflow-panel"
+              tabIndex={i === active ? 0 : -1}
+              onClick={() => select(i)}
+              style={positions[i].style}
+              className={cn(
+                "group relative flex items-baseline gap-3 border-b border-line py-4 pl-4 pr-2 text-left transition-colors duration-300",
+                "lg:absolute lg:left-[var(--x)] lg:top-[var(--y)] lg:grid lg:h-11 lg:w-11 lg:-translate-x-1/2 lg:-translate-y-1/2 lg:place-items-center lg:rounded-full lg:border lg:p-0",
+                i === active ? "text-fg lg:border-accent lg:bg-accent" : "text-muted hover:text-fg lg:bg-bg lg:hover:border-fg",
+              )}
+            >
+              {i === active && (
+                <m.span
+                  layoutId="workflow-active"
+                  className="absolute inset-y-0 left-0 w-0.5 bg-accent lg:hidden"
+                  transition={{ type: "spring", stiffness: 300, damping: 30 }}
+                />
+              )}
+              <span className={cn("font-mono text-[0.7rem]", i === active ? "text-accent-ink lg:text-on-accent" : "text-accent-ink")}>
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <span
+                className={cn(
+                  "display text-lg sm:text-2xl lg:absolute lg:whitespace-nowrap lg:font-sans lg:text-sm lg:font-semibold lg:tracking-normal",
+                  positions[i].label,
+                  i === active ? "lg:text-fg" : "lg:text-muted lg:group-hover:text-fg",
+                )}
+              >
+                {item.stage}
+              </span>
+            </button>
+          ))}
+        </div>
       </div>
 
       <div className="lg:col-span-7">

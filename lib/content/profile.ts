@@ -1,4 +1,6 @@
-export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, "")
+const vercelUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
+
+export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || (vercelUrl ? `https://${vercelUrl}` : "http://localhost:3000")).replace(/\/$/, "")
 
 export const profile = {
   name: "Amir Mehboob",
@@ -38,8 +40,8 @@ export const nav = [
 export const about = {
   lead: "I build web applications that hold up under real product complexity, and I use AI tools to ship them sooner.",
   paragraphs: [
-    "At Orbiqon I work on Lifecycle PLM, a product lifecycle platform for fashion brands. I build the frontend of its data-heavy modules: bills of materials, product variants, measurements and tech packs.",
-    "Outside work I build full-stack projects with Node.js, Express and MongoDB. AI coding tools are part of every stage, and I read every line before it merges.",
+    "At Orbiqon I work on *Lifecycle PLM*, a product lifecycle platform for fashion brands. I build the frontend of its data-heavy modules: *bills of materials, product variants, measurements and tech packs*.",
+    "Outside work I build full-stack projects with *Node.js, Express and MongoDB*. AI coding tools are part of every stage, and *I read every line before it merges*.",
   ],
   education: {
     degree: "BS Information Technology",

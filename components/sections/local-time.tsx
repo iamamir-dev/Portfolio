@@ -19,7 +19,7 @@ export function LocalTime() {
     <>
       <span className="text-dim">/</span>
       <span>
-        <time>{time}</time> local time
+        <time>{time}</time> GMT+5
       </span>
     </>
   )
