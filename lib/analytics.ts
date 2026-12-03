@@ -1,7 +1,7 @@
 const load = () => import("posthog-js").then((mod) => mod.default)
 
 export function initAnalytics() {
-  const token = process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN
+  const token = process.env.POSTHOG_PROJECT_TOKEN
   if (!token) return
   load().then((posthog) =>
     posthog.init(token, {
