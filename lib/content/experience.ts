@@ -3,7 +3,7 @@ export const experience = [
     role: "Associate Software Engineer",
     company: "Orbiqon",
     location: "Lahore, Pakistan",
-    start: "Dec 2024",
+    start: "Mar 2025",
     end: "Present",
     summary: "Full-stack development on Lifecycle PLM, a product lifecycle platform for fashion brands.",
     points: [
